@@ -11,6 +11,8 @@ most Linux games on Steam ship (one is picked from the Steam library; STEAM_API_
     ./workshop.py --tags-only              only set the tags of the existing item
     ./workshop.py --content-only "note"    only the mod's files; preview, tags and text stay as on Steam
     ./workshop.py --text-only              only the title and description below, in both languages
+    ./workshop.py --content-only --text-only "note"   the mod's files and the text, in one go
+    ./workshop.py --text --gallery "what changed"     everything: files, thumbnail, tags, text, gallery picture
     ./workshop.py --gallery                only put demo.gif at the front of the item's image gallery
 
 The first upload creates the item and stores its id in workshop_id; later runs update it.
@@ -39,12 +41,16 @@ DESCRIPTION = (
     "\n"
     "If the container is full, extra items are not consumed.\n"
     "\n"
+    "Special thanks to @pen for the optimization idea\n"
+    "\n"
     "Source code: [url=https://github.com/Catoverflow/blender-auto-blend]GitHub[/url]"
 )
 # What Steam shows to people who use it in Simplified Chinese; sent together with the text above.
 TITLE_ZH = "自动搅拌"
 DESCRIPTION_ZH = (
     "给搅拌机增加了饲料分配器的自动混合功能，可以拖入一批物品，会打碎到容器满为止，支持料斗。[b]右键搅拌机开启。[/b]\n"
+    "\n"
+    "特别感谢 @pen 提供的优化思路\n"
     "\n"
     "源码：[url=https://github.com/Catoverflow/blender-auto-blend]GitHub[/url]"
 )
@@ -316,11 +322,11 @@ def main():
     print("Steam API library: " + path)
     item = read_id()
     if args.content_only and (not item or args.tags_only or args.text or args.visibility or args.gallery):
-        fail("--content-only updates an existing item and takes no other option")
-    if args.gallery and (not item or args.tags_only or args.text or args.visibility):
-        fail("--gallery updates an existing item and takes no other option")
-    if args.text_only and (not item or args.tags_only or args.text or args.visibility or args.gallery or args.content_only):
-        fail("--text-only updates an existing item and takes no other option")
+        fail("--content-only updates an existing item and takes no other option but --text-only")
+    if args.gallery and (not item or args.tags_only or args.visibility):
+        fail("--gallery updates an existing item and takes no other option but --text")
+    if args.text_only and (not item or args.tags_only or args.text or args.visibility or args.gallery):
+        fail("--text-only updates an existing item and takes no other option but --content-only")
     if args.gallery and not os.path.isfile(GALLERY):
         fail("no picture at " + GALLERY)
     # Steam answers LimitExceeded to an update that carries a picture of 1 MB or more.
@@ -329,7 +335,7 @@ def main():
             fail("%s is %d bytes; Steam takes pictures under 1 MB" % (os.path.basename(picture), os.path.getsize(picture)))
     if args.tags_only and not item:
         fail("--tags-only needs an existing item; put its id in " + ID_FILE)
-    if not args.check and not args.tags_only and not args.gallery and not args.text_only:
+    if not args.check and not args.tags_only and (args.text or not args.gallery) and (args.content_only or not args.text_only):
         subprocess.run([os.path.join(HERE, "build.sh")], check=True)
 
     # This script connects to Steam as the game. Done while the game itself runs, Steam sees a
@@ -380,7 +386,10 @@ def main():
             sent = []
             if args.content_only:
                 lib.SteamAPI_ISteamUGC_SetItemContent(ugc, handle, CONTENT.encode("utf-8"))
-                print("Uploading: content only")
+                if args.text_only:
+                    lib.SteamAPI_ISteamUGC_SetItemTitle(ugc, handle, TITLE.encode("utf-8"))
+                    lib.SteamAPI_ISteamUGC_SetItemDescription(ugc, handle, DESCRIPTION.encode("utf-8"))
+                print("Uploading: content" + (", title and description" if args.text_only else " only"))
                 call = lib.SteamAPI_ISteamUGC_SubmitItemUpdate(ugc, handle, args.note.encode("utf-8"))
                 return wait(lib, utils, call, SubmitItemUpdateResult(), SUBMIT_ITEM_UPDATE_RESULT, progress_of(handle))
             if args.text_only:
@@ -389,7 +398,7 @@ def main():
                 print("Uploading: title and description only")
                 call = lib.SteamAPI_ISteamUGC_SubmitItemUpdate(ugc, handle, b"")
                 return wait(lib, utils, call, SubmitItemUpdateResult(), SUBMIT_ITEM_UPDATE_RESULT, progress_of(handle))
-            if args.gallery:
+            if args.gallery and not args.text:
                 if replace_gallery:
                     ok = lib.SteamAPI_ISteamUGC_UpdateItemPreviewFile(ugc, handle, 0, GALLERY.encode("utf-8"))
                 else:
@@ -412,6 +421,14 @@ def main():
                 if created and os.path.isfile(GALLERY):
                     if lib.SteamAPI_ISteamUGC_AddItemPreviewFile(ugc, handle, GALLERY.encode("utf-8"), PREVIEW_TYPE_IMAGE):
                         sent.append("gallery picture")
+                if args.gallery and not created:
+                    if replace_gallery:
+                        ok = lib.SteamAPI_ISteamUGC_UpdateItemPreviewFile(ugc, handle, 0, GALLERY.encode("utf-8"))
+                    else:
+                        ok = lib.SteamAPI_ISteamUGC_AddItemPreviewFile(ugc, handle, GALLERY.encode("utf-8"), PREVIEW_TYPE_IMAGE)
+                    if not ok:
+                        fail("Steam rejected the gallery picture")
+                    sent.append("gallery picture (%s)" % ("replacing the first one" if replace_gallery else "added"))
                 if visibility:
                     lib.SteamAPI_ISteamUGC_SetItemVisibility(ugc, handle, VISIBILITY[visibility])
                     sent.append("visibility " + visibility)
@@ -432,7 +449,7 @@ def main():
             outcome = submit()
         if outcome.result != 1:
             fail("Steam refused the update: " + result_name(outcome.result))
-        if (created or args.text or args.text_only) and not args.content_only and not args.gallery and not args.tags_only:
+        if (created or args.text or args.text_only) and not args.tags_only:
             # An update carries text for one language; the one above was the item's main (English) text.
             handle = lib.SteamAPI_ISteamUGC_StartItemUpdate(ugc, APP_ID, item)
             lib.SteamAPI_ISteamUGC_SetItemUpdateLanguage(ugc, handle, b"schinese")

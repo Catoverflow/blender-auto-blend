@@ -3,7 +3,7 @@
   <ID>blender_auto_blend</ID>
   <Name>Auto Blend</Name>
   <Author>catoverflow</Author>
-  <ModVersion>1.0.0</ModVersion>
+  <ModVersion>1.0.1</ModVersion>
   <Description>Blenders get the feed dispenser's Auto Blend. Right click a blender to enable it.</Description>
 
   <!-- 0.46D is what the release build calls itself; 1.0.0 is the beta branch. -->
@@ -18,6 +18,6 @@
     <Assembly>BlenderAutoBlend.dll</Assembly>
   </Assemblies>
 
-  <!-- Only Harmony patches on the game's own blender code. -->
+  <!-- Only Harmony patches on the game's own blender, drop and liquid code. -->
   <Capabilities />
 </ModManifest>
