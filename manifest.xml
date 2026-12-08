@@ -3,13 +3,12 @@
   <ID>blender_auto_blend</ID>
   <Name>Auto Blend</Name>
   <Author>catoverflow</Author>
-  <ModVersion>1.0.1</ModVersion>
-  <Description>Blenders get the feed dispenser's Auto Blend. Right click a blender to enable it.</Description>
+  <ModVersion>2.0.0</ModVersion>
+  <Description>A box selection dropped on a blender with Auto Blend on is blended in one go, without the lag. Needs game version 1.0.1.</Description>
 
-  <!-- 0.46D is what the release build calls itself; 1.0.0 is the beta branch. -->
+  <!-- The blender's own Auto Blend came with 1.0.1; on 0.46D the mod does nothing. -->
   <GameVersions>
-    <Version>0.46D</Version>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
   </GameVersions>
 
   <Prerequisites />
