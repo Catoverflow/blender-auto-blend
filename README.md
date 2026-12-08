@@ -2,9 +2,9 @@
 
 ![Auto Blend](demo.gif)
 
-A mod for Probably Stolen. Since game version 1.0.1 the blender has its own Auto Blend (right click a blender to switch it on). With this mod, a box selection dropped on a blender with Auto Blend on is blended in one go, without the lag. Needs game version 1.0.1 or later; on 0.46D it does nothing. Version 1.0.1 of the mod, which added Auto Blend itself, is for 0.46D and the 1.0.0 beta.
+A mod for Probably Stolen. Blenders get the feed dispenser's Auto Blend: right click a blender to enable it. Since game version 1.0.1 the game has this built in, and the mod leaves it to the game. On every version, a box selection dropped on a blender with Auto Blend on is blended in one go, without the lag.
 
-自动搅拌：游戏 1.0.1 起搅拌机自带自动搅拌（右键搅拌机开启）。本 mod 让开启自动搅拌的搅拌机一次性搅完框选拖入的大批物品，不再卡顿。需要游戏 1.0.1 或更新版本，在 0.46D 上不起作用。
+自动搅拌：搅拌机也有饲料分配器的自动混合，右键搅拌机开启；游戏 1.0.1 起自带这个功能，本 mod 交给游戏处理。所有版本上，开启自动搅拌的搅拌机都会一次性搅完框选拖入的大批物品，不再卡顿。
 
 ## Install
 
