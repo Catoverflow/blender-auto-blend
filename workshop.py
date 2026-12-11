@@ -36,12 +36,9 @@ import time
 APP_ID = 4348910
 TITLE = "Auto Blend Enhanced"
 DESCRIPTION = (
-    "[h2]Beta Update[/h2]\n"
-    "In 1.0.1 Beta Update, auto blend is supported by the game itself. Yet this mod still optimizes the blender "
-    "for a large batch of items. On 0.46D, this mod still adds auto blend itself; right click a blender to enable it.\n"
+    "Now auto blend is supported by the game itself. Yet this mod still optimizes the blender for a large batch of items.\n"
     "\n"
-    "If the container is full, extra items are not consumed. Optimized for a crazy amount of items, try out and "
-    "abuse your blender!\n"
+    "If the container is full, extra items are not consumed. Optimized for a crazy amount of items, try out and abuse your blender!\n"
     "\n"
     "Special thanks to [url=https://steamcommunity.com/profiles/76561198996052106]@Pen[/url] for the optimization idea\n"
     "\n"
@@ -50,12 +47,9 @@ DESCRIPTION = (
 # What Steam shows to people who use it in Simplified Chinese; sent together with the text above.
 TITLE_ZH = "自动搅拌增强"
 DESCRIPTION_ZH = (
-    "[h2]Beta支持说明[/h2]\n"
-    "游戏本身从1.0.1的beta版本开始支持自动搅拌，本mod仅保留针对大量物品的批量搅拌优化，减少卡顿。"
-    "正式版0.46D上本mod仍然自带自动搅拌功能。\n"
+    "游戏本身从1.0.1开始支持自动搅拌，本mod仅保留针对大量物品的批量搅拌优化，减少卡顿。正式版0.46D上本mod仍然自带自动搅拌功能。\n"
     "\n"
-    "给搅拌机增加了饲料分配器的自动混合功能，可以拖入一批物品，会打碎到容器满为止，支持料斗。[b]右键搅拌机开启。[/b] "
-    "针对大量物品进行了优化，塞爆你的搅拌机吧！\n"
+    "给搅拌机增加了饲料分配器的自动混合功能，可以拖入一批物品，会打碎到容器满为止，支持料斗。[b]右键搅拌机开启。[/b] 针对大量物品进行了优化，塞爆你的搅拌机吧！\n"
     "\n"
     "特别感谢 [url=https://steamcommunity.com/profiles/76561198996052106]@Pen[/url] 提供的优化思路\n"
     "\n"

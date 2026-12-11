@@ -3,7 +3,7 @@
   <ID>blender_auto_blend</ID>
   <Name>Auto Blend</Name>
   <Author>catoverflow</Author>
-  <ModVersion>2.1.0</ModVersion>
+  <ModVersion>2.2.0</ModVersion>
   <Description>A box selection dropped on a blender with Auto Blend on is blended in one go, without the lag.</Description>
 
   <!-- The blender's own Auto Blend came with 1.0.1. -->
